@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duygu Kabini</title>
+    <style>
+        /* CSS / TASARIM KODLARI */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ebe1 0%, #d4a5ec 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #4a4a4a;
+        }
+
+        .emojis {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .emoji-btn {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .emoji-btn:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            border-color: #b57bee;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            border-left: 5px solid #b57bee;
+            transition: all 0.3s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #clear-btn {
+            margin-top: 10px;
+            background: #ff7675;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #clear-btn:hover {
+            background: #e17055;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Duygu Kabini</h1>
+        <p>Bugün nasıl hissediyorsun?</p>
+        <div class="emojis">
+            <button class="emoji-btn" data-emotion="mutlu">😊 Mutlu</button>
+            <button class="emoji-btn" data-emotion="uzgun">😢 Üzgün</button>
+            <button class="emoji-btn" data-emotion="kizgin">😠 Kızgın</button>
+            <button class="emoji-btn" data-emotion="yorgun">😴 Yorgun</button>
+            <button class="emoji-btn" data-emotion="heyecanli">🤩 Heyecanlı</button>
+        </div>
+        <div id="result" class="result-box hidden">
+            <p id="message"></p>
+            <button id="clear-btn">Temizle</button>
+        </div>
+    </div>
+
+    <script>
+        const messages = {
+            mutlu: "Harika! Enerjinin böyle yüksek olması çok güzel. Bu modunu koru ve çevrene de neşe saç!",
+            uzgun: "Unutma, her gün mükemmel olmak zorunda değil. Kendine zaman tanı, istersen biraz dinlen. Her şey geçecek.",
+            kizgin: "Derin bir nefes al ve 10'a kadar say. Öfkeni kontrol edebilirsin, hiçbir şey senin iç huzurundan önemli değil.",
+            yorgun: "Bugün çok yorulmuş gibisin. Kendine güzel bir kahve/çay yap ve sadece dinlenmeye odaklan. Hak ettin!",
+            heyecanli: "Bu harika bir his! İçindeki bu coşkuyu projelere veya seni mutlu eden işlere yönlendirmek için harika bir gün."
+        };
+
+        const buttons = document.querySelectorAll('.emoji-btn');
+        const resultBox = document.getElementById('result');
+        const messageText = document.getElementById('message');
+        const clearBtn = document.getElementById('clear-btn');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                const emotion = button.getAttribute('data-emotion');
+                messageText.innerText = messages[emotion];
+                resultBox.classList.remove('hidden');
+            });
+        });
+
+        clearBtn.addEventListener('click', () => {
+            resultBox.classList.add('hidden');
+            messageText.innerText = '';
+        });
+    </script>
+</body>
+</html>
